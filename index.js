@@ -37,7 +37,7 @@ const makeCommits = (n) => {
         return;
       }
       // Add small delay to avoid rate limiting
-      setTimeout(() => makeCommits(n - 1), 500);
+      setTimeout(() => makeCommits(n - 1), 100);
     });
   });
 };
