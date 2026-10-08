@@ -6,8 +6,8 @@ import random from "random";
 const path = "./data.json";
 
 // Set date range boundaries (YYYY-MM-DD  )
-const startDate = moment("2022-02-01");
-const endDate = moment("2022-11-23");
+const startDate = moment("2026-06-01");
+const endDate = moment(); // today
 
 // Calculate total days in our date range
 const totalDays = endDate.diff(startDate, "days");
@@ -21,7 +21,7 @@ const makeCommits = (n) => {
   const dayOffset = random.int(0, totalDays);
   const commitDate = startDate.clone().add(dayOffset, "days").format();
 
-  console.log(`Commit ${500 - n + 1}/500 - Date: ${commitDate}`);
+  console.log(`Commit ${50 - n + 1}/50 - Date: ${commitDate}`);
 
   const data = { date: commitDate };
   
@@ -37,10 +37,10 @@ const makeCommits = (n) => {
         return;
       }
       // Add small delay to avoid rate limiting
-      setTimeout(() => makeCommits(n - 1), 100);
+      setTimeout(() => makeCommits(n - 1), 50);
     });
   });
 };
 
 // Start the commit process with 1000 commits
-makeCommits(500);
+makeCommits(50);
